@@ -27,12 +27,15 @@ body.night #shell{background:#e4e8ed}
 .scr{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;visibility:hidden}
 .scr.on{visibility:visible}
 #cnt{position:absolute;font-size:1.8rem;font-weight:800;color:#8b96a5;letter-spacing:.05rem;z-index:2}
-#app.v1 #cnt{top:.3rem;right:2.6rem}
+#app.v1 #cnt{top:-.1rem;right:2.6rem}
+#app.vT #cnt{top:.4rem;left:2.6rem}
 #app.v2 #cnt{top:.4rem;left:64%}
 #app.v3 #cnt{bottom:.5rem;right:2.6rem}
 #app.v2 .foot{flex-direction:row-reverse}
 #app.v3 .foot{order:-1}
+#app.vT .foot{flex-direction:row-reverse}
 #app.v3 .stale{order:-2}
+#app.vT #cnt{bottom:auto}
 body.night #app{opacity:.38}
 .stale{flex:none;background:#DA3B26;color:#fff;font-size:3rem;font-weight:800;text-align:center;padding:.5rem 0;margin:0 -2.4rem 1rem;display:none}
 .hd{flex:none;display:flex;height:4.6rem;align-items:flex-end;padding-bottom:.5rem;border-bottom:.3rem solid #1f2a3a;font-size:2.5rem;font-weight:800;color:#5b6879}
@@ -99,7 +102,7 @@ body.portrait .nx .g{font-size:2.3rem;margin-right:.8rem}
 .dh{padding-top:.6rem;display:flex;align-items:baseline;font-weight:800}
 .cb .u:first-child{padding-top:.15rem}
 .dd2{font-size:3.9rem;line-height:1.1;font-variant-numeric:tabular-nums}
-.ago{font-size:2.6rem;color:#5b6879;margin-left:1.4rem}
+.ago{font-size:2.6rem;color:#5b6879;margin-left:1.2rem}
 .ev{font-size:3.3rem;font-weight:700;line-height:1.2;padding-left:1.2rem}
 .ev.brk span{display:inline-block;background:#e8ecf1;border-radius:.6rem;padding:0 1rem}
 .none{font-size:3.6rem;font-weight:800;color:#8b96a5;padding:1rem 0 0 1.2rem}
@@ -135,6 +138,77 @@ body.portrait .none{font-size:3rem}
 body.portrait .mid2 .col{padding:.8rem 1rem 0}
 body.portrait .mid2 .cols{gap:1rem}
 body.portrait #app.v1 #cnt,body.portrait #app.v3 #cnt{right:1.8rem}
+
+.blk{display:flex;align-items:center;min-width:0}
+.b1{display:flex;align-items:center;flex:none}
+.blk.hl{padding-right:1rem}
+.blk.hl .b1{width:61%}
+.blk:not(.hl) .b1{width:100%}
+.b2{flex:1;min-width:0;padding-left:.8rem}
+.bt{width:55.5%;white-space:nowrap}
+.bl{width:44.5%;white-space:nowrap;padding-left:1rem}
+.blk.hl .bt{width:58%}
+.blk.hl .bl{width:42%;padding-left:1rem}
+.boff{width:100%;white-space:nowrap}
+.hd .b2{font-size:2.5rem}
+.lz{display:block;line-height:1.1}
+.ln{display:block;font-size:2.4rem;font-weight:800}
+.lt{display:block;font-size:2rem;font-weight:700;color:#4a5a70;font-variant-numeric:tabular-nums}
+.lz.m2 .ln{font-size:2rem}.lz.m2 .lt{font-size:1.8rem}
+#s1[data-l="1"] .t{font-size:4.2rem}
+#s1[data-l="1"] .l{font-size:3.7rem}
+#s1[data-l="1"] .l.sm{font-size:2.8rem}
+#s1[data-l="1"] .dim.t{font-size:3rem}
+#s1[data-l="1"] .dim.l{font-size:2.3rem}
+#s1[data-l="1"] .dd{font-size:3.8rem}
+#s1[data-l="1"] .ww{font-size:2.7rem;margin-left:.3rem}
+#s1[data-l="1"] .fl{font-size:1.5rem;margin-left:.4rem}
+#s1[data-l="1"] .hd{font-size:2.2rem}
+#s1[data-l="1"] .off{font-size:3.6rem}
+body.portrait #cnt{font-size:1.4rem}
+body.portrait #app.v1 #cnt{top:-.3rem}
+body.portrait .blk,body.portrait .blk.hl{display:block}
+body.portrait .blk .b1,body.portrait .blk.hl .b1{width:100%}
+body.portrait .b2{padding-left:0;display:flex;flex-wrap:wrap}
+body.portrait .lz{margin-right:1.2rem}
+body.portrait .ln{display:inline;font-size:2.4rem}
+body.portrait .lt{display:inline;font-size:2.2rem;margin-left:.5rem}
+body.portrait .hd .b2{display:none}
+body.portrait .bt{width:55%}
+body.portrait .bl{width:45%}
+body.portrait #s1[data-l="1"] .t{font-size:4.2rem}
+body.portrait #s1[data-l="1"] .l{font-size:3.1rem}
+body.portrait #s1[data-l="1"] .dd{font-size:3.2rem}
+body.portrait #s1[data-l="1"] .ww{font-size:2.8rem}
+.mT .cols{gap:3rem}
+.mT .col{border-top:.9rem solid #4a5a70;padding:.8rem 1.6rem 0;background:#fff}
+.mT .ttl{text-align:right;padding:.4rem 2rem .6rem 0}
+.mT .gh{font-size:3.6rem}
+.gl{font-size:3.8rem;font-weight:800;padding-top:1.2rem}
+.gd{font-size:9rem;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums;color:#1f2a3a}
+.gd.gz{font-size:6.4rem;line-height:1.15}
+.gd.red{color:#DA3B26}
+.gs{font-size:3rem;font-weight:700;color:#5b6879;padding-bottom:.8rem}
+.td{font-size:4.8rem;font-weight:800;line-height:1.2;padding:1rem 0 .4rem}
+.td b{font-weight:900}
+.tm{display:block;font-size:3rem;font-weight:700;color:#4a5a70}
+.dl0{font-size:2.8rem;font-weight:800;color:#5b6879;padding-top:1.4rem}
+.di{font-size:4.4rem;font-weight:800;line-height:1.2;padding:.4rem 0 .4rem 1.6rem;border-left:.6rem solid #c9d1dc;margin:.4rem 0}
+.dd2.rg{font-size:2.9rem}
+.dh .ago{white-space:nowrap;flex:none}
+.dh{flex-wrap:wrap}
+body.portrait .gl{font-size:3rem}
+body.portrait .gd{font-size:6.6rem}
+body.portrait .gd.gz{font-size:4.6rem}
+body.portrait .gs{font-size:2.5rem}
+body.portrait .td{font-size:3.6rem}
+body.portrait .tm{font-size:2.4rem}
+body.portrait .di{font-size:3.4rem}
+body.portrait .dl0{font-size:2.4rem}
+body.portrait .mT .gh{font-size:3rem}
+body.portrait .mT .col{padding:.6rem .8rem 0}
+body.portrait .mT .cols{gap:1.4rem}
+body.portrait .dd2.rg{font-size:2.6rem}
 #login{position:absolute;top:0;left:0;right:0;bottom:0;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:9;-webkit-user-select:text;user-select:text;touch-action:auto}
 #login .t1{font-size:4rem;font-weight:800;margin-bottom:2rem}
 #login input{font-size:4rem;padding:1rem 1.6rem;border:.3rem solid #aab4c2;border-radius:1rem;width:60rem;max-width:90%;text-align:center;-webkit-user-select:text;user-select:text}
@@ -147,6 +221,7 @@ body.portrait #app.v1 #cnt,body.portrait #app.v3 #cnt{right:1.8rem}
   <div class="stale" id="stale">更新が止まっています</div>
   <div id="stage">
     <div class="scr on" id="s1"><div class="hd" id="hd"></div><div class="rows" id="rows"></div><div id="nexts"></div></div>
+    <div class="scr mT" id="sT"><div class="ttl">今日やること</div><div class="cols" id="cT"></div></div>
     <div class="scr mid2" id="s2"><div class="ttl">この日にこれがあります</div><div class="cols" id="c2"></div></div>
     <div class="scr mid3" id="s3"><div class="ttl">持ち物・提出物・宿題</div><div class="cols" id="c3"></div></div>
   </div>
@@ -267,7 +342,7 @@ function render(force){
     $("stale").style.display=stale?"block":"none";
     var c=new Date(chk+9*3600000);
     fl='<span class="dot'+(NET_OK?'':' bad')+'"></span>'+clock+'　最終更新 '+(c.getUTCMonth()+1)+"/"+c.getUTCDate()+" "+c.getUTCHours()+":"+pad(c.getUTCMinutes())+(NET_OK?"":'　<b class="red">通信できません（最後の予定を表示中）</b>');
-    fr=DATA.flag_count>0?'<b class="red">要確認 '+DATA.flag_count+'件</b>':'要確認 0件';
+    fr=(DATA.lessons&&DATA.lessons.bad>0?'<b class="red">読めない行があります</b>　':'')+(DATA.flag_count>0?'<b class="red">要確認 '+DATA.flag_count+'件</b>':'要確認 0件');
   }
   $("fl").innerHTML=fl;$("fr").innerHTML=fr;
   if(!DATA)return;
@@ -275,20 +350,40 @@ function render(force){
   if(key===RKEY&&!force)return;
   RKEY=key;
   var gs=DATA.grades,i,j,h="";
-  h='<span class="c0">日付</span>';
-  for(j=0;j<gs.length;j++)h+='<span class="c'+(1+2*j)+'">'+esc(gs[j].label)+' 下校</span><span class="c'+(2+2*j)+'">'+esc(gs[j].label)+' 給食</span>';
+  /* 習い事の欄は、7日間に習い事がある学年だけ出す */
+  var hasL=[],nL=0,days7=[];
+  for(i=0;i<7;i++)days7.push(addDays(f.start,i));
+  for(j=0;j<gs.length;j++){
+    var any=false;
+    for(i=0;i<7;i++)if(lessonsOn(gs[j].id,days7[i]).length)any=true;
+    hasL.push(any);if(any)nL++;
+  }
+  var port2=document.body.className.indexOf("portrait")>=0,bw=[],sum=0;
+  for(j=0;j<gs.length;j++){bw.push(port2?40:(hasL[j]?(nL===2?39.5:42):(nL===0?37:34)));sum+=bw[j];}
+  var dw=100-sum;
+  $("s1").setAttribute("data-l",nL?"1":"");
+  function blk(j,inner1,inner2){
+    return '<span class="blk'+(hasL[j]?' hl':'')+'" style="width:'+bw[j]+'%"><span class="b1">'+inner1+'</span>'+(hasL[j]?'<span class="b2">'+inner2+'</span>':'')+'</span>';
+  }
+  h='<span class="c0" style="width:'+dw+'%">日付</span>';
+  for(j=0;j<gs.length;j++)h+=blk(j,'<span class="bt">'+esc(gs[j].label)+' 下校</span><span class="bl">'+esc(gs[j].label)+' 給食</span>',esc(gs[j].label)+' 習い事');
   $("hd").innerHTML=h;
   var rows="",anySchool=[];
   for(j=0;j<gs.length;j++)anySchool.push(false);
   for(i=0;i<7;i++){
-    var s=addDays(f.start,i),cells=[],flag=false;
+    var s=days7[i],cells=[],flag=false;
     for(j=0;j<gs.length;j++){var c2=dayCell(gs[j],s);cells.push(c2);if(c2.k==="school")anySchool[j]=true;if(c2.flag)flag=true;}
-    var r='<div class="r'+(s===f.today?' today':'')+'"><span class="c0"><span class="dd">'+md(s)+'</span><span class="ww">('+WD[dow(s)]+')</span>'+(flag?'<span class="fl">要確認</span>':'')+'</span>';
+    var r='<div class="r'+(s===f.today?' today':'')+'"><span class="c0" style="width:'+dw+'%"><span class="dd">'+md(s)+'</span><span class="ww">('+WD[dow(s)]+')</span>'+(flag?'<span class="fl">要確認</span>':'')+'</span>';
     for(j=0;j<gs.length;j++){
-      var q=cells[j];
-      if(q.k==="off")r+='<span class="c5"><span class="off dim">休み</span></span>';
-      else if(q.k==="none")r+='<span class="c5"><span class="dim l">お便り未着</span></span>';
-      else r+='<span class="c'+(1+2*j)+'">'+q.t+'</span><span class="c'+(2+2*j)+'">'+q.l+'</span>';
+      var q=cells[j],b1,lz="";
+      if(q.k==="off")b1='<span class="boff"><span class="off dim">休み</span></span>';
+      else if(q.k==="none")b1='<span class="boff"><span class="dim l">お便り未着</span></span>';
+      else b1='<span class="bt">'+q.t+'</span><span class="bl">'+q.l+'</span>';
+      if(hasL[j]){
+        var ll=lessonsOn(gs[j].id,s),m;
+        for(m=0;m<ll.length;m++)lz+='<span class="lz'+(ll.length>1?' m2':'')+'"><span class="ln">'+esc(ll[m].n)+'</span>'+(ll[m].s?'<span class="lt">'+tmTxt(ll[m].s,ll[m].e)+'</span>':'')+'</span>';
+      }
+      r+=blk(j,b1,lz);
     }
     rows+=r+'</div>';
   }
@@ -309,39 +404,108 @@ function render(force){
   rebuildSeq();
 }
 
-/* ===== ループ表示（1:下校と給食 / 2:行事 / 3:持ち物・提出物・宿題） ===== */
-var BUILD="2026-12-23-loop1";
-var DUR={1:40,2:25,3:25},WIN=21;
+/* ===== ループ表示（1:下校と給食 / T:今日やること / 2:この日にこれがあります / 3:持ち物・提出物・宿題） ===== */
+var BUILD="2026-12-23-loop2";
+var ORDER=[1,"T",2,3],WIN=21;
 var SEQ=[],IDX=0,CURK="",SCR={},LT=null,FT=null;
 function scale(){return window.__DUR_SCALE||1;}
+function durOf(code){
+  if(code===1)return 40;
+  if(code==="T"){var h=jst().h;return (h>=15&&h<21)?40:30;}
+  return 25;
+}
 function diffDays(a,b){return Math.round((parse(a)-parse(b))/86400000);}
 function noPaper(g){var k;if(!g||!g.days)return true;for(k in g.days)return false;return true;}
 function newestIssue(g){var k,m="";for(k in g.days){var i=g.days[k].issue;if(i&&i>m)m=i;}return m;}
 function inRange(g,s){var i,r;for(i=0;g.ranges&&i<g.ranges.length;i++){r=g.ranges[i];if(s>=r.from&&s<=r.to)return true;}return false;}
 function unit(h,keep){return {h:h,keep:!!keep};}
 function none(t){return [unit('<div class="none">'+t+'</div>')];}
+
+/* 習い事・毎日やること・目標（学年だよりとは別のデータ） */
+function LI(){return (DATA&&DATA.lessons&&DATA.lessons.items)||[];}
+function tmTxt(a,b){return a?(a+"〜"+(b||"")):"";}
+function skipped(gid,s,n){var L=LI(),i;for(i=0;i<L.length;i++)if(L[i].t==="x"&&L[i].g===gid&&L[i].date===s&&L[i].n===n)return true;return false;}
+/* その日の習い事（日にち指定＋毎週−休み）。時間つきは時間順 */
+function lessonsOn(gid,s){
+  var L=LI(),out=[],i,x,w=dow(s);
+  for(i=0;i<L.length;i++){
+    x=L[i];if(x.g!==gid)continue;
+    if(x.t==="d"&&x.date===s)out.push(x);
+    else if(x.t==="w"&&x.wd===w&&!skipped(gid,s,x.n))out.push(x);
+  }
+  out.sort(function(a,b){var p=a.s||"99:99",q=b.s||"99:99";return p<q?-1:p>q?1:0;});
+  return out;
+}
+
+/* 2枚目：今日やること（18時を過ぎても「今日」のまま） */
+function colToday(g,f){
+  var L=LI(),u=[],i,x,td=f.today,goals=[],daily=[];
+  for(i=0;i<L.length;i++){
+    x=L[i];if(x.g!==g.id)continue;
+    if(x.t==="o"&&diffDays(x.date,td)>=0)goals.push(x);
+    else if(x.t==="e"&&(!x.until||x.until>=td))daily.push(x);
+  }
+  goals.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;});
+  for(i=0;i<goals.length;i++){
+    var n=diffDays(goals[i].date,td),red=n<=7?" red":"";
+    if(n===0)u.push(unit('<div class="u gd'+red+' gz">今日は'+esc(goals[i].n)+'</div>'));
+    else{
+      u.push(unit('<div class="u gl">'+esc(goals[i].n)+'まで</div>',true));
+      u.push(unit('<div class="u gd'+red+'">あと'+n+'日</div>',true));
+      u.push(unit('<div class="u gs">毎日ちょっとずつ</div>'));
+    }
+  }
+  var ls=lessonsOn(g.id,td);
+  for(i=0;i<ls.length;i++)u.push(unit('<div class="u td">今日は<b>'+esc(ls[i].n)+'</b>'+(ls[i].s?'<span class="tm">'+tmTxt(ls[i].s,ls[i].e)+'</span>':'')+'</div>'));
+  if(daily.length){
+    u.push(unit('<div class="u dl0">毎日やること</div>',true));
+    for(i=0;i<daily.length;i++)u.push(unit('<div class="u di">'+esc(daily[i].n)+'</div>'));
+  }
+  if(!u.length)return {st:"empty",u:none("予定なし")};
+  return {st:"has",u:u};
+}
+
+/* 3枚目：この日にこれがあります（行事＋日にち指定の習い事＋目標の日） */
 function colEvents(g,f){
-  if(noPaper(g))return {st:"nopaper",u:none("お便り未着")};
-  var last=addDays(f.start,WIN),by={},ds=[],i,r;
-  function add(s,t,brk){if(!by[s]){by[s]=[];ds.push(s);}by[s].push({t:t,brk:brk});}
-  for(i=0;i<=WIN;i++){
-    var s=addDays(f.start,i),e=g.days[s],w=dow(s),j;
-    if(!e)continue;
-    if(e.kind==="school"){for(j=0;e.events&&j<e.events.length;j++)add(s,e.events[j],false);}
-    else if(e.kind==="off"&&w>0&&w<6&&!inRange(g,s))add(s,"休み",true);
+  var last=addDays(f.start,WIN),ent=[],i,r,L=LI(),paper=!noPaper(g);
+  function add(a,b,t,brk){ent.push({a:a,b:b,t:t,brk:brk});}
+  if(paper){
+    for(i=0;i<=WIN;i++){
+      var s=addDays(f.start,i),e=g.days[s],w=dow(s),j;
+      if(!e)continue;
+      if(e.kind==="school"){for(j=0;e.events&&j<e.events.length;j++)add(s,s,e.events[j],false);}
+      else if(e.kind==="off"&&w>0&&w<6&&!inRange(g,s))add(s,s,"休み",true);
+    }
+    for(i=0;g.ranges&&i<g.ranges.length;i++){
+      r=g.ranges[i];
+      if(r.from>=f.start&&r.from<=last)add(r.from,r.from,r.reason+" 始"+(r.end?"":"（〜"+md(r.to)+"）"),true);
+      if(r.end&&r.to>=f.start&&r.to<=last)add(r.to,r.to,r.reason+" 終",true);
+    }
   }
-  for(i=0;g.ranges&&i<g.ranges.length;i++){
-    r=g.ranges[i];
-    if(r.from>=f.start&&r.from<=last)add(r.from,r.reason+" 始"+(r.end?"":"（〜"+md(r.to)+"）"),true);
-    if(r.end&&r.to>=f.start&&r.to<=last)add(r.to,r.reason+" 終",true);
+  /* 日にち指定の習い事：同じ内容・時間が続く日は1つにまとめる（終わった日は外す） */
+  var occ=[];
+  for(i=0;i<L.length;i++){
+    var x=L[i];if(x.g!==g.id)continue;
+    if(x.t==="d"&&x.date>=f.start&&x.date<=last)occ.push({d:x.date,t:x.n+(x.s?" "+tmTxt(x.s,x.e):"")});
+    if(x.t==="o"&&x.date>=f.start&&x.date<=last)add(x.date,x.date,x.n+"　目標の日",false);
   }
-  ds.sort();
-  if(!ds.length)return {st:"empty",u:none("予定なし")};
-  var u=[],k,n;
-  for(k=0;k<ds.length;k++){
-    n=diffDays(ds[k],f.today);
-    u.push(unit('<div class="u dh"><span class="dd2">'+esc(mdw(ds[k]))+'</span><span class="ago">'+(n<=0?"今日":"あと"+n+"日")+'</span></div>',true));
-    for(i=0;i<by[ds[k]].length;i++)u.push(unit('<div class="u ev'+(by[ds[k]][i].brk?' brk':'')+'"><span>'+esc(by[ds[k]][i].t)+'</span></div>'));
+  occ.sort(function(a,b){return a.t<b.t?-1:a.t>b.t?1:(a.d<b.d?-1:a.d>b.d?1:0);});
+  var cur=null;
+  for(i=0;i<occ.length;i++){
+    if(cur&&cur.t===occ[i].t&&occ[i].d===addDays(cur.b,1))cur.b=occ[i].d;
+    else if(cur&&cur.t===occ[i].t&&occ[i].d===cur.b){}
+    else{if(cur)add(cur.a,cur.b,cur.t,false);cur={a:occ[i].d,b:occ[i].d,t:occ[i].t};}
+  }
+  if(cur)add(cur.a,cur.b,cur.t,false);
+  if(!ent.length)return paper?{st:"empty",u:none("予定なし")}:{st:"nopaper",u:none("お便り未着")};
+  var by={},ks=[];
+  for(i=0;i<ent.length;i++){var k=ent[i].a+"|"+ent[i].b;if(!by[k]){by[k]=[];ks.push(k);}by[k].push(ent[i]);}
+  ks.sort();
+  var u=[],n,p;
+  for(i=0;i<ks.length;i++){
+    p=ks[i].split("|");n=diffDays(p[0],f.today);
+    u.push(unit('<div class="u dh"><span class="dd2'+(p[0]!==p[1]?' rg':'')+'">'+esc(mdw(p[0]))+(p[0]!==p[1]?'〜'+esc(mdw(p[1])):'')+'</span><span class="ago">'+(n<=0?"今日":"あと"+n+"日")+'</span></div>',true));
+    for(var q=0;q<by[ks[i]].length;q++)u.push(unit('<div class="u ev'+(by[ks[i]][q].brk?' brk':'')+'"><span>'+esc(by[ks[i]][q].t)+'</span></div>'));
   }
   return {st:"has",u:u};
 }
@@ -349,6 +513,7 @@ function firstSentence(t){
   t=String(t||"");var i=t.indexOf("。");if(i>=0)t=t.slice(0,i+1);
   return t.length>90?t.slice(0,90)+"…":t;
 }
+/* 4枚目：持ち物・提出物・宿題（これまでどおり） */
 function colThings(g,f){
   if(noPaper(g))return {st:"nopaper",u:none("お便り未着")};
   var last=addDays(f.start,WIN),u=[],i,j,newest=newestIssue(g);
@@ -394,9 +559,11 @@ function paginate(body,units){
   return pages;
 }
 function buildScr(n){
-  var gs=DATA.grades,j,h="",cols=[],host=$(n===2?"c2":"c3"),f=startDay();
-  for(j=0;j<gs.length;j++){cols.push(n===2?colEvents(gs[j],f):colThings(gs[j],f));
-    h+='<div class="col"><div class="gh">'+esc(gs[j].label)+'</div><div class="cb"></div></div>';}
+  var gs=DATA.grades,j,h="",cols=[],host=$("c"+n),f=startDay(),f2={today:f.today,start:f.today};
+  for(j=0;j<gs.length;j++){
+    cols.push(n==="T"?colToday(gs[j],f2):n===2?colEvents(gs[j],f):colThings(gs[j],f));
+    h+='<div class="col"><div class="gh">'+esc(gs[j].label)+'</div><div class="cb"></div></div>';
+  }
   host.innerHTML=h;
   var bodies=host.getElementsByClassName("cb"),any=false,np=0;
   for(j=0;j<gs.length;j++){
@@ -415,10 +582,10 @@ function fillPage(n,p){
   }
 }
 function rebuildSeq(){
-  var seq=[{scr:1,page:0,pages:1,dur:DUR[1]}],n,p,i,ids=[1],keep=0;
-  for(n=2;n<=3;n++){
-    buildScr(n);
-    if(SCR[n].pages>0){ids.push(n);for(p=0;p<SCR[n].pages;p++)seq.push({scr:n,page:p,pages:SCR[n].pages,dur:DUR[n]});}
+  var seq=[{scr:1,page:0,pages:1}],n,p,i,k,ids=[1],keep=0;
+  for(k=1;k<ORDER.length;k++){
+    n=ORDER[k];buildScr(n);
+    if(SCR[n].pages>0){ids.push(n);for(p=0;p<SCR[n].pages;p++)seq.push({scr:n,page:p,pages:SCR[n].pages});}
   }
   for(i=0;i<seq.length;i++){seq[i].pos=ids.indexOf(seq[i].scr)+1;seq[i].total=ids.length;}
   for(i=0;i<seq.length;i++)if(seq[i].scr+"."+seq[i].page===CURK){keep=i;break;}
@@ -429,14 +596,14 @@ function present(i){
   CURK=q.scr+"."+q.page;
   for(n=0;n<els.length;n++)els[n].className=els[n].className.replace(" on","");
   $("s"+q.scr).className+=" on";
-  if(q.scr>1)fillPage(q.scr,q.page);
+  if(q.scr!==1)fillPage(q.scr,q.page);
   $("app").className="v"+q.scr;
   $("cnt").textContent=q.pos+"/"+q.total+(q.pages>1?"（"+(q.page+1)+"/"+q.pages+"）":"");
 }
 function arm(){
   if(LT)clearTimeout(LT);
   if(SEQ.length<2){LT=null;return;}
-  LT=setTimeout(nextScr,SEQ[IDX].dur*1000*scale());
+  LT=setTimeout(nextScr,durOf(SEQ[IDX].scr)*1000*scale());
 }
 function nextScr(){
   var st=$("stage");st.className="fo";
