@@ -184,10 +184,10 @@ body.portrait #app.v1 #cnt,body.portrait #app.v3 #cnt{right:1.8rem}
 #s1 .ww{font-size:calc(var(--rh)*.42*var(--k,1));line-height:1;margin-left:.3rem}
 #s1 .fl{font-size:calc(var(--rh)*.28*var(--k,1));margin-left:.5rem}
 #s1 .blk{align-items:center}
-#s1 .blk.hl .b1{width:45%}
+#s1 .blk.hl .b1{width:52%}
 #s1 .blk.hl{padding-right:1.6rem}
-#s1 .bt{width:54%;white-space:nowrap}
-#s1 .bl{width:46%;white-space:nowrap;padding-left:1rem}
+#s1 .bt{width:66%;white-space:nowrap}
+#s1 .bl{width:34%;white-space:nowrap;padding-left:1rem}
 #s1 .b2{padding-left:.6rem;white-space:nowrap}
 #s1 .t{font-size:calc(var(--rh)*.7*var(--k,1));line-height:1}
 #s1 .l{font-size:calc(var(--rh)*.56*var(--k,1));line-height:1}
@@ -228,6 +228,16 @@ body.portrait #s1 .lt{font-size:calc(var(--rh)*.26*var(--k,1))}
 body.portrait #s1 .lz.m2 .ln,body.portrait #s1 .lz.m2 .lt{font-size:calc(var(--rh)*.2*var(--k,1))}
 body.portrait #s1 .nx{font-size:1.9rem}
 body.portrait #s1 .nx .tt{font-size:2.4rem}
+#s1 .fh{font-size:2rem;font-weight:800;color:#5b6879;padding-left:.8rem;white-space:nowrap}
+#s1 .fc{white-space:nowrap;padding-left:.8rem;font-size:calc(var(--rh)*.36*var(--k,1));font-weight:800;line-height:1.1;border-left:.1rem solid #dfe5ec;align-self:stretch;display:flex;align-items:center}
+#s1 .fi{display:inline-block;white-space:nowrap}
+#s1 .fi+.fi{margin-left:.6rem}
+#s1 .fm{color:#aab3bf;font-weight:600}
+#s1 .fd{color:#8b96a5;font-weight:600}
+#s1 .ft{font-size:.8em;font-weight:700;color:#4a5a70;margin-left:.4rem}
+.ev.mut{color:#8b96a5}
+body.portrait #s1 .fh{font-size:1.8rem}
+body.portrait #s1 .fc{font-size:calc(var(--rh)*.27*var(--k,1))}
 body.portrait #cnt{font-size:1.4rem}
 body.portrait #app.v1 #cnt{top:-.3rem}
 body.portrait .blk,body.portrait .blk.hl{display:block}
@@ -418,24 +428,45 @@ function render(force){
   rebuildSeq();
 }
 function schoolIn(g,from,n){var i,s,w,e;for(i=0;i<n;i++){s=addDays(from,i);w=dow(s);if(w===0||w===6)continue;e=g.days[s];if(e&&e.kind==="school")return true;}return false;}
-var NDAYS=14;
+var NDAYS=14,FF=[];
+function FL(){return (DATA&&DATA.lessons&&DATA.lessons.labels&&DATA.lessons.labels.f)||"";}
+function hasFather(){var L=LI(),i;if(!FL())return false;for(i=0;i<L.length;i++)if(L[i].g==="f")return true;return false;}
+function fparts(n){return String(n).split("\u30fb");}
+function fpHtml(p){return '<span class="fp'+(p==="\u4f11\u307f"?' fm':'')+'">'+esc(p)+'</span>';}
+/* その日の予定の欄。入りきらないときは「・」の前の1つ目だけにする（fitTableで切り替え） */
+function fcell(s,w,idx){
+  var ll=lessonsOn("f",s),i,k,full=[],first=[],ps,tm,multi=false;
+  for(i=0;i<ll.length;i++){
+    ps=fparts(ll[i].n);tm=ll[i].s?'<span class="ft">'+tmTxt(ll[i].s,ll[i].e)+'</span>':'';
+    var a=[];for(k=0;k<ps.length;k++)a.push(fpHtml(ps[k]));
+    if(ps.length>1)multi=true;
+    full.push('<span class="fi">'+a.join('<span class="fd">\u30fb</span>')+tm+'</span>');
+    first.push('<span class="fi">'+a[0]+tm+'</span>');
+  }
+  FF[idx]=(multi||ll.length>1)?first.join(""):null;
+  return '<span class="fc fit" data-i="'+idx+'" style="width:'+w+'%">'+full.join("")+'</span>';
+}
 function buildTable(f){
-  var gs=DATA.grades,i,j,h="",days=[],hasL=[],nL=0;
+  var gs=DATA.grades,i,j,h="",days=[],hasL=[],hasT=[],nL=0;
   for(i=0;i<NDAYS;i++)days.push(addDays(f.start,i));
   /* 習い事の欄は、14日間に予定がある学年だけ出す */
   for(j=0;j<gs.length;j++){
     var any=false;
     for(i=0;i<NDAYS;i++)if(lessonsOn(gs[j].id,days[i]).length)any=true;
     hasL.push(any);if(any)nL++;
+    var tm=false;
+    for(i=0;i<NDAYS;i++){var q0=lessonsOn(gs[j].id,days[i]),m0;for(m0=0;m0<q0.length;m0++)if(q0[m0].s)tm=true;}
+    hasT.push(tm);
   }
-  var bw=[],sum=0,dw=document.body.className.indexOf("portrait")>=0?19:17;
-  for(j=0;j<gs.length;j++){var wt=hasL[j]?1:.62;bw.push(wt);sum+=wt;}
-  for(j=0;j<gs.length;j++)bw[j]=(100-dw)*bw[j]/sum;
+  var HF=hasFather(),port=document.body.className.indexOf("portrait")>=0,bw=[],sum=0,dw=port?19:17,fw=HF?(port?17:16):0;FF=[];
+  for(j=0;j<gs.length;j++){var wt=hasL[j]?(hasT[j]?1.15:.9):.62;bw.push(wt);sum+=wt;}
+  for(j=0;j<gs.length;j++)bw[j]=(100-dw-fw)*bw[j]/sum;
   function blk(j,inner1,inner2){
-    return '<span class="blk'+(hasL[j]?' hl':'')+'" style="width:'+bw[j]+'%"><span class="b1">'+inner1+'</span>'+(hasL[j]?'<span class="b2 fit">'+inner2+'</span>':'')+'</span>';
+    return '<span class="blk'+(hasL[j]?' hl':'')+'" style="width:'+bw[j]+'%"><span class="b1"'+(hasL[j]&&!port?' style="width:'+(hasT[j]?46:55)+'%"':'')+'>'+inner1+'</span>'+(hasL[j]?'<span class="b2 fit">'+inner2+'</span>':'')+'</span>';
   }
   h='<span class="c0" style="width:'+dw+'%">日付</span>';
   for(j=0;j<gs.length;j++)h+=blk(j,'<span class="bt">'+esc(gs[j].label)+' 下校</span><span class="bl">給食</span>',esc(gs[j].label)+' 習い事');
+  if(HF)h+='<span class="fh" style="width:'+fw+'%">'+esc(FL())+'</span>';
   $("hd").innerHTML=h;
   var rows="";
   for(i=0;i<NDAYS;i++){
@@ -454,6 +485,7 @@ function buildTable(f){
       }
       r+=blk(j,b1,lz);
     }
+    if(HF)r+=fcell(s,fw,i);
     rows+=r+'</div>';
   }
   $("rows").innerHTML=rows;
@@ -480,12 +512,17 @@ function fitTable(){
   var els=sc.querySelectorAll(".fit"),i,el,k;
   for(i=0;i<els.length;i++){
     el=els[i];k=1;el.style.setProperty("--k",1);
+    if(el.className.indexOf("fc")>=0){
+      while(el.scrollWidth>el.clientWidth+1&&k>.8){k*=.95;el.style.setProperty("--k",k);}
+      var ff=FF[+el.getAttribute("data-i")];
+      if(el.scrollWidth>el.clientWidth+1&&ff){el.innerHTML=ff;k=1;el.style.setProperty("--k",1);}
+    }
     while(el.scrollWidth>el.clientWidth+1&&k>.4){k*=.95;el.style.setProperty("--k",k);}
   }
 }
 
 /* ===== ループ表示（1:下校と給食 / T:今日やること / 2:この日にこれがあります / 3:持ち物・提出物・宿題） ===== */
-var BUILD="2026-12-24-loop4";
+var BUILD="2026-12-25-loop5";
 /* ===== 設定（ここを直せば変わる） ===== */
 var SEC=15;      /* 1枚あたりの表示秒数（すべての画面で同じ） */
 var HOLD=30;     /* タップしたあと、その画面を出し続ける秒数 */
@@ -547,8 +584,8 @@ function colToday(g,f){
 
 /* 3枚目：この日にこれがあります（行事＋日にち指定の習い事＋目標の日） */
 function colEvents(g,f){
-  var last=addDays(f.start,WIN),ent=[],i,r,L=LI(),paper=!noPaper(g);
-  function add(a,b,t,brk){ent.push({a:a,b:b,t:t,brk:brk});}
+  var last=addDays(f.start,WIN),ent=[],i,r,L=LI(),isF=g.id==="f",paper=!isF&&!noPaper(g);
+  function add(a,b,t,brk,mut){ent.push({a:a,b:b,t:t,brk:brk,mut:mut});}
   if(paper){
     for(i=0;i<=WIN;i++){
       var s=addDays(f.start,i),e=g.days[s],w=dow(s),j;
@@ -566,7 +603,10 @@ function colEvents(g,f){
   var occ=[];
   for(i=0;i<L.length;i++){
     var x=L[i];if(x.g!==g.id)continue;
-    if(x.t==="d"&&x.date>=f.start&&x.date<=last)occ.push({d:x.date,t:x.n+(x.s?" "+tmTxt(x.s,x.e):"")});
+    if(x.t==="d"&&x.date>=f.start&&x.date<=last){
+      if(isF){var ps=fparts(x.n),pk;for(pk=0;pk<ps.length;pk++)occ.push({d:x.date,t:ps[pk]+(pk===0&&x.s?" "+tmTxt(x.s,x.e):"")});}
+      else occ.push({d:x.date,t:x.n+(x.s?" "+tmTxt(x.s,x.e):"")});
+    }
     if(x.t==="o"&&x.date>=f.start&&x.date<=last)add(x.date,x.date,x.n+"　目標の日",false);
   }
   occ.sort(function(a,b){return a.t<b.t?-1:a.t>b.t?1:(a.d<b.d?-1:a.d>b.d?1:0);});
@@ -574,10 +614,10 @@ function colEvents(g,f){
   for(i=0;i<occ.length;i++){
     if(cur&&cur.t===occ[i].t&&occ[i].d===addDays(cur.b,1))cur.b=occ[i].d;
     else if(cur&&cur.t===occ[i].t&&occ[i].d===cur.b){}
-    else{if(cur)add(cur.a,cur.b,cur.t,false);cur={a:occ[i].d,b:occ[i].d,t:occ[i].t};}
+    else{if(cur)add(cur.a,cur.b,cur.t,false,isF&&cur.t==="\u4f11\u307f");cur={a:occ[i].d,b:occ[i].d,t:occ[i].t};}
   }
-  if(cur)add(cur.a,cur.b,cur.t,false);
-  if(!ent.length)return paper?{st:"empty",u:none("予定なし")}:{st:"nopaper",u:none("お便り未着")};
+  if(cur)add(cur.a,cur.b,cur.t,false,isF&&cur.t==="\u4f11\u307f");
+  if(!ent.length)return isF?{st:"empty",u:none("予定なし")}:paper?{st:"empty",u:none("予定なし")}:{st:"nopaper",u:none("お便り未着")};
   var by={},ks=[];
   for(i=0;i<ent.length;i++){var k=ent[i].a+"|"+ent[i].b;if(!by[k]){by[k]=[];ks.push(k);}by[k].push(ent[i]);}
   ks.sort();
@@ -585,7 +625,7 @@ function colEvents(g,f){
   for(i=0;i<ks.length;i++){
     p=ks[i].split("|");n=diffDays(p[0],f.today);
     u.push(unit('<div class="u dh"><span class="dd2'+(p[0]!==p[1]?' rg':'')+'">'+esc(mdw(p[0]))+(p[0]!==p[1]?'〜'+esc(mdw(p[1])):'')+'</span><span class="ago">'+(n<=0?"今日":"あと"+n+"日")+'</span></div>',true));
-    for(var q=0;q<by[ks[i]].length;q++)u.push(unit('<div class="u ev'+(by[ks[i]][q].brk?' brk':'')+'"><span>'+esc(by[ks[i]][q].t)+'</span></div>'));
+    for(var q=0;q<by[ks[i]].length;q++)u.push(unit('<div class="u ev'+(by[ks[i]][q].brk?' brk':'')+(by[ks[i]][q].mut?' mut':'')+'"><span>'+esc(by[ks[i]][q].t)+'</span></div>'));
   }
   return {st:"has",u:u};
 }
@@ -639,7 +679,8 @@ function paginate(body,units){
   return pages;
 }
 function buildScr(n){
-  var gs=DATA.grades,j,h="",cols=[],host=$("c"+n),f=startDay(),f2={today:f.today,start:f.today};
+  var gs=DATA.grades.slice(),j,h="",cols=[],host=$("c"+n),f=startDay(),f2={today:f.today,start:f.today};
+  if(n===2&&hasFather())gs.push({id:"f",label:FL()});
   for(j=0;j<gs.length;j++){
     cols.push(n==="T"?colToday(gs[j],f2):n===2?colEvents(gs[j],f):colThings(gs[j],f));
     h+='<div class="col"><div class="gh">'+esc(gs[j].label)+'</div><div class="cb"></div></div>';
