@@ -181,7 +181,13 @@ body.portrait #app.v1 #cnt,body.portrait #app.v3 #cnt{right:1.8rem}
 #s1 .r.past>*{opacity:.5}
 #s1 .r.past .t,#s1 .r.past .l,#s1 .r.past .dd,#s1 .r.past .ww,#s1 .r.past .ln,#s1 .r.past .lt,#s1 .r.past .fp,#s1 .r.past .ho{color:#a9b2be}
 #s1 .r.past .ln{background:#c9d1dc}
-#s1 .r.today{position:relative;z-index:1;font-weight:900;outline:.35rem solid #4a5a70;outline-offset:-.35rem}
+#s1 .r.today{position:relative;z-index:1;font-weight:900;color:#111;background:#FFE066;outline:.35rem solid #4a5a70;outline-offset:-.35rem}
+body.night #s1 .r.today{background:#FFD21F}
+#s1 .r.today .ww,#s1 .r.today .lt,#s1 .r.today .ho,#s1 .r.today .fc,#s1 .r.today .fd,#s1 .r.today .ft,#s1 .r.today .fp,#s1 .r.today .fm,#s1 .r.today .off,#s1 .r.today .dim,#s1 .r.today .dim.l.nn{color:#111;font-weight:900}
+#s1 .r.today .tg{background:#3d434b;color:#fff;font-weight:900}
+#s1 .r.today .fc{border-left-color:#8a7420}
+#s1 .r.today .red,#s1 .r.today .fl,#s1 .r.today .l.blue{font-weight:900;background:#fff;border-radius:.4rem;padding:0 .4rem}
+#s1 .r.today .red,#s1 .r.today .fl{color:#DA3B26}
 #s1 .c0{padding-left:1rem;white-space:nowrap;display:flex;align-items:center}
 #s1 .mo{font-size:calc(var(--rh)*.4*var(--k,1));font-weight:800;background:#4a5a70;color:#fff;border-radius:.4rem;padding:0 .4rem;margin-right:.5rem;line-height:1.3}
 #s1 .tg{font-size:calc(var(--rh)*.4*var(--k,1));font-weight:800;background:#1f2a3a;color:#fff;border-radius:.4rem;padding:0 .5rem;margin-left:.6rem;line-height:1.3}
@@ -489,9 +495,10 @@ function buildTable(f){
 }
 /* 34行が1画面に収まるように、行の高さから文字の大きさを決め、はみ出す欄だけ縮める */
 function fitTable(){
-  var sc=$("s1"),rw=$("rows"),px=rw.clientHeight/NROWS;
+  var sc=$("s1"),rw=$("rows"),G=1.3,px=rw.clientHeight/(NROWS-1+G),td=rw.querySelector(".r.today");
   if(!px)return;
   sc.style.setProperty("--rh",px+"px");
+  if(td){td.style.flexGrow=G;td.style.setProperty("--rh",(px*1.2)+"px");}
   var els=sc.querySelectorAll(".fit"),i,el,k,key;
   for(i=0;i<els.length;i++){
     el=els[i];k=1;el.style.setProperty("--k",1);
@@ -505,7 +512,7 @@ function fitTable(){
 }
 
 /* ===== ループ表示（1:下校と給食 / T:今日やること / 2:この日にこれがあります / 3:持ち物・提出物・宿題） ===== */
-var BUILD="2026-12-26-loop6";
+var BUILD="2026-12-26-loop7";
 /* ===== 設定（ここを直せば変わる） ===== */
 var SEC=15;      /* 1枚あたりの表示秒数（すべての画面で同じ） */
 var HOLD=30;     /* タップしたあと、その画面を出し続ける秒数 */
